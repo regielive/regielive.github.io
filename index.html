@@ -26,8 +26,8 @@
  <p class="nouveau"><b>Nouveau dans la 3.2 :</b> le son de la salle, le casque et les écrans au même endroit. <a class="lien" href="nouveautes.html">Les nouveautés</a></p></section>
 
 <section class="scenario" id="culte" aria-label="Un culte avec RégieLive, étape par étape">
- <div class="scene" aria-hidden="true"><div class="ecran" id="ecran"><span class="antenne" id="antenne"></span><img class="on" data-i="0" src="img/seq-1-accueil-sombre.webp" alt="" width="2400" height="1500" decoding="async"><img class="z" data-i="1" style="--z:2;transform-origin:100% 0%" src="img/seq-2-chant-sombre.webp" alt="" width="2400" height="1500" decoding="async" loading=lazy><img class="z" data-i="2" style="--z:2;transform-origin:0% 0%" src="img/seq-3-autopilot-sombre.webp" alt="" width="2400" height="1500" decoding="async" loading=lazy><img class="z" data-i="3" style="--z:2;transform-origin:100% 0%" src="img/seq-4-verset-sombre.webp" alt="" width="2400" height="1500" decoding="async" loading=lazy><img class="z" data-i="4" style="--z:2;transform-origin:100% 0%" src="img/seq-5-predication-sombre.webp" alt="" width="2400" height="1500" decoding="async" loading=lazy><img class="" data-i="5" src="img/seq-6-annonce-sombre.webp" alt="" width="2400" height="1500" decoding="async" loading=lazy></div>
-  <div class="legende"><span class="heure" id="lh">Avant le culte</span><h2 id="lt">L’accueil tourne tout seul.</h2><p id="lp">Les annonces et le clip d’accueil passent en boucle, la musique en fond.</p></div></div>
+ <div class="scene"><nav class="points" aria-label="Les étapes du culte"><button type="button" data-i="0" aria-label="Avant le culte" aria-current="step"><span>Avant le culte</span></button><button type="button" data-i="1" aria-label="La louange"><span>La louange</span></button><button type="button" data-i="2" aria-label="« Ouvrez vos Bibles en Jean 3 »"><span>« Ouvrez vos Bibles en Jean 3 »</span></button><button type="button" data-i="3" aria-label="La lecture"><span>La lecture</span></button><button type="button" data-i="4" aria-label="La prédication"><span>La prédication</span></button><button type="button" data-i="5" aria-label="Les annonces"><span>Les annonces</span></button></nav><div aria-hidden="true" class="scene-in"><div class="ecran" id="ecran"><span class="antenne" id="antenne"></span><img class="on" data-i="0" src="img/seq-1-accueil-sombre.webp" alt="" width="2400" height="1500" decoding="async"><img class="z" data-i="1" style="--z:2;transform-origin:100% 0%" src="img/seq-2-chant-sombre.webp" alt="" width="2400" height="1500" decoding="async" loading=lazy><img class="z" data-i="2" style="--z:2;transform-origin:0% 0%" src="img/seq-3-autopilot-sombre.webp" alt="" width="2400" height="1500" decoding="async" loading=lazy><img class="z" data-i="3" style="--z:2;transform-origin:100% 0%" src="img/seq-4-verset-sombre.webp" alt="" width="2400" height="1500" decoding="async" loading=lazy><img class="z" data-i="4" style="--z:2;transform-origin:100% 0%" src="img/seq-5-predication-sombre.webp" alt="" width="2400" height="1500" decoding="async" loading=lazy><img class="" data-i="5" src="img/seq-6-annonce-sombre.webp" alt="" width="2400" height="1500" decoding="async" loading=lazy></div>
+  <div class="legende"><span class="heure" id="lh">Avant le culte</span><h2 id="lt">L’accueil tourne tout seul.</h2><p id="lp">Les annonces et le clip d’accueil passent en boucle, la musique en fond.</p></div></div></div>
  <div class="etapes">
   <div class="etape" data-i="0" data-h="Avant le culte" data-t="L’accueil tourne tout seul." data-p="Les annonces et le clip d’accueil passent en boucle, la musique en fond."><div class="mob"><div class="ecran"><img src="img/seq-1-accueil-sombre.webp" alt="L’accueil tourne tout seul." width="2400" height="1500" loading="lazy" decoding="async"></div><div class="legende"><span class="heure">Avant le culte</span><h2>L’accueil tourne tout seul.</h2><p>Les annonces et le clip d’accueil passent en boucle, la musique en fond.</p></div></div></div>
   <div class="etape" data-i="1" data-h="La louange" data-t="Chaque page au bon moment." data-p="Une touche, la page suivante. Les chantres la voient aussi sur leur écran de retour."><div class="mob"><div class="ecran"><img class="z" src="img/seq-2-chant-sombre.webp" alt="Chaque page au bon moment." width="2400" height="1500" loading="lazy" style="--z:2;transform-origin:100% 0%" decoding="async"></div><div class="legende"><span class="heure">La louange</span><h2>Chaque page au bon moment.</h2><p>Une touche, la page suivante. Les chantres la voient aussi sur leur écran de retour.</p></div></div></div>
@@ -52,8 +52,27 @@
 <script>
 /* Le scénario : à chaque étape, l'image et la légende changent, le liseré « à l'antenne » avance */
 (function(){const E=document.getElementById("ecran");if(!E)return;const imgs=[...E.querySelectorAll("img")],lh=document.getElementById("lh"),lt=document.getElementById("lt"),lp=document.getElementById("lp"),an=document.getElementById("antenne"),N=document.querySelectorAll(".etape").length;
-const io=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const d=e.target.dataset;imgs.forEach(im=>im.classList.toggle("on",im.dataset.i===d.i));lh.textContent=d.h;lt.textContent=d.t;lp.textContent=d.p;an.style.setProperty("--av",(+d.i+1)/N);});},{rootMargin:"-45% 0px -45% 0px"});
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const d=e.target.dataset;imgs.forEach(im=>im.classList.toggle("on",im.dataset.i===d.i));lh.textContent=d.h;lt.textContent=d.t;lp.textContent=d.p;an.style.setProperty("--av",(+d.i+1)/N);document.querySelectorAll(".points button").forEach(b=>{if(b.dataset.i===d.i)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current");});});},{rootMargin:"-45% 0px -45% 0px"});
 document.querySelectorAll(".etape").forEach(e=>io.observe(e));})();
+</script>
+<script>
+/* Un cran de molette = une étape du culte. Hors du scénario, le défilement reste libre ; sur téléphone (images empilées), rien ne change */
+(function(){const sc=document.querySelector(".scene"),et=[...document.querySelectorAll(".etape")];if(!sc||!et.length)return;
+const H=58,lent=matchMedia("(prefers-reduced-motion: reduce)");let verrou=0;
+const haut=e=>e.getBoundingClientRect().top+scrollY-H;
+const actif=()=>getComputedStyle(sc).display!=="none";
+const ici=()=>{const y=scrollY;let k=-1;et.forEach((e,i)=>{if(y>=haut(e)-innerHeight*0.5)k=i;});return k;};
+addEventListener("wheel",ev=>{if(!actif()||ev.ctrlKey||Math.abs(ev.deltaY)<Math.abs(ev.deltaX))return;
+ const y=scrollY,premier=haut(et[0]),dernier=haut(et[et.length-1]),dir=ev.deltaY>0?1:-1;
+ if(dir>0&&(y<premier-innerHeight*0.5||y>=dernier-2))return;   // avant le scénario, ou après la dernière étape : défilement normal
+ if(dir<0&&(y<=premier+2||y>dernier+innerHeight*0.5))return;   // au-dessus de la première étape, ou après le scénario : défilement normal
+ ev.preventDefault();const now=Date.now();if(now<verrou)return;
+ let k=ici();let cible=k+dir;if(dir>0&&y<premier-2)cible=0;if(dir<0&&y>dernier+2)cible=et.length-1;cible=Math.max(0,Math.min(et.length-1,cible));
+ verrou=now+(lent.matches?250:700);scrollTo({top:haut(et[cible]),behavior:lent.matches?"auto":"smooth"});},{passive:false});})();
+</script>
+<script>
+/* Les points à droite : un clic mène à l'étape */
+document.querySelectorAll(".points button").forEach(b=>b.addEventListener("click",()=>{const e=document.querySelector('.etape[data-i="'+b.dataset.i+'"]');if(e)scrollTo({top:e.getBoundingClientRect().top+scrollY-58,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});}));
 </script>
 <script>
 /* La vidéo : 1080p sur ordinateur, 720p sur téléphone, chargée seulement au clic (rien n'est téléchargé sans clic) */

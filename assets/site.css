@@ -135,3 +135,15 @@ footer.l a{color:var(--texte2);text-decoration:none}footer.l a:hover{color:var(-
 .film.joue{aspect-ratio:16/9;cursor:auto}.film video{display:block;width:100%;height:100%;background:#000}
 @media (max-width:640px){.film .lire{font-size:15px;padding:10px 16px 10px 10px;gap:10px}.film .lire i{width:32px;height:32px}}
 @media (prefers-reduced-motion:reduce){.film img{transition:none}}
+
+/* Les points du scénario : combien d'étapes, et où l'on en est */
+.scene-in{display:contents}
+.points{position:absolute;right:max(20px,calc(50% - 700px));top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px;pointer-events:auto;z-index:3}
+.points button{position:relative;display:block;width:24px;height:24px;padding:0;border:0;background:none;cursor:pointer}
+.points button::before{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:999px;background:var(--texte3);opacity:.45;transition:height .35s cubic-bezier(.2,.7,.2,1),margin .35s cubic-bezier(.2,.7,.2,1),opacity .3s,background .3s}
+.points button:hover::before{opacity:.9}
+.points button[aria-current]::before{height:22px;margin-top:-11px;background:var(--rouge);opacity:1}
+.points button span{position:absolute;right:32px;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:14px;font-weight:600;color:var(--texte);background:var(--fond);border:1px solid var(--trait);border-radius:8px;padding:5px 10px;opacity:0;pointer-events:none;transition:opacity .2s}
+.points button:hover span,.points button:focus-visible span{opacity:1}
+@media (prefers-reduced-motion:reduce){.points button::before{transition:none}}
+.scene{z-index:2}
