@@ -22,7 +22,7 @@
 <section class="ouv"><h1>Le culte avance.<br>L’écran suit.</h1>
  <p>Chants, versets, vidéos et annonces. Préparés à l’avance, à l’écran d’un clic, pour la salle comme pour le direct.</p>
  <div class="cta"><a class="btn" href="telecharger.html">Demander RégieLive</a><a class="lien" href="#culte">Suivre un culte</a></div>
- <div class="produit"><img src="img/seq-1-accueil-sombre.webp" alt="RégieLive pendant l’accueil : la préparation à gauche, ce qui est à l’écran à droite" width="2400" height="1500" decoding="async"></div>
+ <div class="produit"><button type="button" class="film" id="film" aria-label="Lire la vidéo : un culte avec RégieLive, 2 minutes 36"><img src="img/seq-1-accueil-sombre.webp" alt="RégieLive pendant l’accueil : la préparation à gauche, ce qui est à l’écran à droite" width="2400" height="1500" decoding="async"><span class="lire" aria-hidden="true"><i></i>Voir un culte <small>2 min 36</small></span></button></div>
  <p class="nouveau"><b>Nouveau dans la 3.2 :</b> le son de la salle, le casque et les écrans au même endroit. <a class="lien" href="nouveautes.html">Les nouveautés</a></p></section>
 
 <section class="scenario" id="culte" aria-label="Un culte avec RégieLive, étape par étape">
@@ -54,5 +54,12 @@
 (function(){const E=document.getElementById("ecran");if(!E)return;const imgs=[...E.querySelectorAll("img")],lh=document.getElementById("lh"),lt=document.getElementById("lt"),lp=document.getElementById("lp"),an=document.getElementById("antenne"),N=document.querySelectorAll(".etape").length;
 const io=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const d=e.target.dataset;imgs.forEach(im=>im.classList.toggle("on",im.dataset.i===d.i));lh.textContent=d.h;lt.textContent=d.t;lp.textContent=d.p;an.style.setProperty("--av",(+d.i+1)/N);});},{rootMargin:"-45% 0px -45% 0px"});
 document.querySelectorAll(".etape").forEach(e=>io.observe(e));})();
+</script>
+<script>
+/* La vidéo : 1080p sur ordinateur, 720p sur téléphone, chargée seulement au clic (rien n'est téléchargé sans clic) */
+(function(){const b=document.getElementById("film");if(!b)return;b.addEventListener("click",()=>{const v=document.createElement("video");
+v.src=matchMedia("(max-width:820px)").matches?"video/culte-720.mp4":"video/culte-1080.mp4";v.controls=true;v.autoplay=true;v.playsInline=true;v.preload="auto";
+v.setAttribute("aria-label","Vidéo : un culte avec RégieLive");const d=document.createElement("div");d.className="film joue";d.appendChild(v);b.replaceWith(d);
+v.focus();v.play().catch(()=>{});},{once:true});})();
 </script>
 </body></html>

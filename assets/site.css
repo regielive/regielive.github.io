@@ -123,3 +123,15 @@ footer.l a{color:var(--texte2);text-decoration:none}footer.l a:hover{color:var(-
  header nav{gap:14px}header nav a.dem{padding:6px 12px;font-size:14px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ecran img,.antenne{transition:none}}
 @media print{header.l,.haut,.menu-m{display:none}}
+
+/* La vidéo d'un culte : une image du logiciel, la vidéo ne se charge qu'au clic */
+.film{position:relative;display:block;width:100%;aspect-ratio:16/10;border:0;padding:0;margin:0;background:#000;cursor:pointer;overflow:hidden}
+.film img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1),filter .4s}
+.film:hover img{transform:scale(1.015);filter:brightness(.85)}
+.film .lire{white-space:nowrap;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:14px;padding:14px 24px 14px 16px;border-radius:999px;background:rgba(255,255,255,.94);color:#14161a;font:600 18px/1 Hanken,system-ui,sans-serif;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.film .lire i{width:40px;height:40px;border-radius:50%;background:#d70015;display:grid;place-items:center}
+.film .lire i::after{content:"";border-left:13px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:4px}
+.film .lire small{font-weight:500;color:#5c626b;font-size:15px;margin-left:2px}
+.film.joue{aspect-ratio:16/9;cursor:auto}.film video{display:block;width:100%;height:100%;background:#000}
+@media (max-width:640px){.film .lire{font-size:15px;padding:10px 16px 10px 10px;gap:10px}.film .lire i{width:32px;height:32px}}
+@media (prefers-reduced-motion:reduce){.film img{transition:none}}
